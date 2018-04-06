@@ -16,6 +16,8 @@ To actually _use_ those, you have to put them in their correct folder, have a lo
 you should see two Folders called 'ModLua' and 'GadgetLua', if not, create those.
 As you might have imagined, background/windowed mods go into ModLua while Gadgets go into GadgetLua.
 ### Modding Basics
+[_Source_](/copybugpaste/HomebrewAPI/blob/master/Examples/GadgetTemplate.lua)
+
 First of all, we need a basic template:
 
 ~~~~lua
@@ -69,7 +71,7 @@ is automatically called _every frame_, so be careful what you put into this func
 these are comments by the way, pretty handy if you want to point out something so people can understand your code easily.
 
 ### _It's alive_
-_[Source](https://github.com/copybugpaste/HomebrewAPI/blob/master/Examples/Flashlight.lua)_
+_[Source](/copybugpaste/HomebrewAPI/blob/master/Examples/Flashlight.lua)_
 
 So, this is where the fun starts (hopefully). We are going to make a first, simple mod. Our goal is to make a flashlight that you can turn on and off with the push of a button.
 
