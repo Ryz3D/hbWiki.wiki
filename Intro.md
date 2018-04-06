@@ -81,3 +81,42 @@ UnityEngine.Light
 ```
 This is not [everything you can change](https://docs.unity3d.com/ScriptReference/Light.html), but only what we need right now.
 
+So how do we get a ``UnityEngine.Light``?
+
+Well, first we need a ``GameObject``, which we can create in lua like
+```lua
+self.lightObject = GameObject("I am a light.")
+```
+this is a good time to talk about ``self.`` and ``local``: If you only need something _in the near future_, use ``local`` (``local lightObject = GameObject("I am a light.")``), but if you need to use it in, for example, other functions (like between Awake and Update), you need to use ``self.``
+
+Next up is the "I am a light." thing. This sets the name of the GameObject, so we can do
+```lua
+GameObject.Find("I am a light.")
+```
+
+One important note though, if you have trouble with something, try it in the console step-by-step. When it fails, you might need to use ':' instead of '.' (Example: ``AwesomeMod:Awake()`` instead of ``AwesomeMod.Awake()``), if we used the second one, we would not be able to use ``self``, which we do like and need in this case.
+
+Now GameObject -> Light ?
+```lua
+self.lightComponent = self.lightObject:AddComponent("UnityEngine.Light")
+```
+If you worked with Unity before, you should know the "Component" system, this just adds a light source to the object.
+
+Now we have a ``UnityEngine.Light`` so guess what, we can now set
+```lua
+self.lightComponent.type = LightType.Spot
+```
+
+### Let's start coding then
+First, the Awake() function:
+```lua
+function Flashlight:Awake()
+  self.lightObject = GameObject("Flashlight")
+  
+  self.obj.transform:SetParent(Camera.main.transform)
+  self.obj.transform.localPosition = Vector3(0,0,0)
+  self.obj.transform.localRotation = Quaternion.identity
+  
+  self.obj:AddComponent("UnityEngine.Light")
+end
+```
