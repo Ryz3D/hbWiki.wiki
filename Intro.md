@@ -40,8 +40,8 @@ First important thing is
 ```lua
 local AwesomeMod = {}
 function main(gameObject)
-  Flashlight.gameObject = gameObject
-  return Flashlight
+  AwesomeMod.gameObject = gameObject
+  return AwesomeMod
 end
 ```
 ^ this. You should put your mod name instead of "AwesomeMod", but this line is important to have on pretty much any HB mod.
