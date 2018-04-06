@@ -206,9 +206,13 @@ end
 ```
 
 All you need to do is have this into the Gadget Folder, as ``Flashlight.lua`` along with ``Flashlight.info`` and ``Flashlight.png``. Here is an example for ``Flashlight.info``:
+
 ```RIGHT MOUSE > TOGGLE LIGHT```
+
 yes that's it. It should be nothing more than a short info for your Gadget's keys.
 
 ``Flashlight.png`` should be the Preview Image that's shown on the bottom. Something like:
+
+![Flashlight.png](https://github.com/Ryz3D/hbWiki/raw/master/Flashlight.png)
 
 (I made this, I'm so Bob Ross!)
