@@ -104,19 +104,111 @@ If you worked with Unity before, you should know the "Component" system, this ju
 
 Now we have a ``UnityEngine.Light`` so guess what, we can now set
 ```lua
-self.lightComponent.type = LightType.Spot
+self.lightComponent.type = LightType.Spot --defaults to Point light so, change to spot
+self.lightComponent.range = 1000 --up the range a fair bit
+self.lightComponent.intensity = 1.5 --up the intensity a bit
+self.lightComponent.spotAngle = 55 --set the angle to a neat 55°
 ```
+so pretty much everything that's available in Unity C# too, just a bit weird of a syntax.
 
 ### Let's start coding then
-First, the Awake() function:
+First of all, we need the default mod definition, as always.
 ```lua
-function Flashlight:Awake()
-  self.lightObject = GameObject("Flashlight")
-  
-  self.obj.transform:SetParent(Camera.main.transform)
-  self.obj.transform.localPosition = Vector3(0,0,0)
-  self.obj.transform.localRotation = Quaternion.identity
-  
-  self.obj:AddComponent("UnityEngine.Light")
+local Flashlight = {}
+```
+
+Then some Gadget setup code, this is HB-specific:
+```lua
+function main(gameObject)
+  Flashlight.gameObject = gameObject
+  return Flashlight
 end
 ```
+
+Now, the Awake() function:
+```lua
+function Flashlight:Awake()
+  self.useKey = HBU.GetKey("UseGadget") -- check out  HB > Settings > Input
+  
+  self.lightObject = GameObject("Flashlight")
+  
+  self.lightObject.transform:SetParent(Camera.main.transform)
+  self.lightObject.transform.localPosition = Vector3(0,0,0)
+  self.lightObject.transform.localRotation = Quaternion.identity
+  
+  self.lightComponent:AddComponent("UnityEngine.Light")
+  
+  self.lightComponent.type = LightType.Spot -- default is a point light, so change to spot
+  self.lightComponent.range = 1000 -- up the range a fair bit
+  self.lightComponent.intensity = 1.5 -- up the intensity a bit
+  self.lightComponent.spotAngle = 55 -- set the angle to a neat 55°
+  self.lightComponent.enabled = false -- turn it off by default
+end
+```
+this code sets up ``self.useKey``, which is used for toggling the Light. Also it sets ``self.lightObject`` to be a GameObject named "Flashlight", sets the parent to ``Camera.main.transform`` so it's always where the Player is. Next up we set the localPosition to zero, so it isn't offset from the main Camera, then ``localRotation = Quaternion.identity`` is pretty much the same, but for rotation, meaning the flashlight is always pointing forwards.
+
+The next bit adds a Light Component as described above and sets some parameters to make it more Flashlight-ish.
+
+Next up is the Update function:
+```lua
+function Flashlight:Update()
+  if(self.useKey:GetKeyDown())then
+    self.lightComponent.enabled = not self.light.enabled
+  end
+end
+```
+the Update function simply checks if the key is _down_ **this very frame**. Meaning if you start pushing the button _like, right now_, ``self.lightComponent.enabled`` would toggle. Meaning that you can now switch your Flashlight on and off!
+
+The OnDestroy function is called when the script gets reloaded, HB closes or you switch to another gadget:
+```lua
+function Flashlight:OnDestroy()
+  GameObject.Destroy(self.lightObject)
+end
+```
+we should destroy ``self.obj``, since it re-spawns next time we could need it. If we would not use this function, we would get a new light every time the player uses the Flashlight gadget.
+
+
+Well here it is, the full script:
+```lua
+local Flashlight={}
+function main(gameObject)
+  Flashlight.gameObject = gameObject
+  return Flashlight
+end
+
+function Flashlight:Awake()
+  self.useKey = HBU.GetKey("UseGadget") -- check out  HB > Settings > Input
+  
+  self.lightObject = GameObject("Flashlight")
+  
+  self.lightObject.transform:SetParent(Camera.main.transform)
+  self.lightObject.transform.localPosition = Vector3(0,0,0)
+  self.lightObject.transform.localRotation = Quaternion.identity
+  
+  self.lightComponent:AddComponent("UnityEngine.Light")
+  
+  self.lightComponent.type = LightType.Spot -- default is a point light, so change to spot
+  self.lightComponent.range = 1000 -- up the range a fair bit
+  self.lightComponent.intensity = 1.5 -- up the intensity a bit
+  self.lightComponent.spotAngle = 55 -- set the angle to a neat 55°
+  self.lightComponent.enabled = false -- turn it off by default
+end
+
+function Flashlight:Update()
+  if(self.useKey:GetKeyDown())then
+    self.lightComponent.enabled = not self.light.enabled
+  end
+end
+
+function Flashlight:OnDestroy()
+  GameObject.Destroy(self.lightObject)
+end
+```
+
+All you need to do is have this into the Gadget Folder, as ``Flashlight.lua`` along with ``Flashlight.info`` and ``Flashlight.png``. Here is an example for ``Flashlight.info``:
+```RIGHT MOUSE > TOGGLE LIGHT```
+yes that's it. It should be nothing more than a short info for your Gadget's keys.
+
+``Flashlight.png`` should be the Preview Image that's shown on the bottom. Something like:
+
+(I made this, I'm so Bob Ross!)
