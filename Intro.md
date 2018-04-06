@@ -39,19 +39,24 @@ Alright, let's go through this step by step.
 First important thing is
 ```lua
 local AwesomeMod = {}
+function main(gameObject)
+  Flashlight.gameObject = gameObject
+  return Flashlight
+end
 ```
 ^ this. You should put your mod name instead of "AwesomeMod", but this line is important to have on pretty much any HB mod.
+
+The ``function main`` bit is specific to _gadgets_, you won't need it in "normal" mods.
 
 ```lua
 AwesomeMod:Awake()
 ```
 is automatically called whenever
 
-  The Player selects this gadget (If in GadgetLua)
-  /reloadlua is called (If in ModLua)
+* The Player selects this gadget (If in GadgetLua)
+* /reloadlua is called (If in ModLua)
 
 so you usually use it to _load_ stuff that _does not change_. For example, the Player object never changes, so if we need to do something with the player, we can do it in "Awake()".
-
 
 ```lua
 AwesomeMod:Update()
