@@ -1,2 +1,2 @@
 # Welcome to the hbWiki!
-This is Ryz's small little collection of [Homebrew](http://store.steampowered.com/app/325420) modding Examples and Tutorials. [Here](https://github.com/copybugpaste/HomebrewAPI)'s the _actual_ Wiki by the way.
+This is Ryz's little collection of [Homebrew](http://store.steampowered.com/app/325420) modding Examples and Tutorials. [Here](https://github.com/copybugpaste/HomebrewAPI)'s the _actual_ Wiki by the way.
