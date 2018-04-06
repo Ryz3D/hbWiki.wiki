@@ -216,3 +216,7 @@ yes that's it. It should be nothing more than a short info for your Gadget's key
 ![Flashlight.png](https://github.com/Ryz3D/hbWiki/raw/master/Flashlight.png)
 
 (I made this, I'm so Bob Ross!)
+
+All that's left now is typing /reloadlua in HB and _bam_, you've got yourself a sweet little Flashlight and hopefully learned quite a bit 😄.
+
+Thanks for reading :)
