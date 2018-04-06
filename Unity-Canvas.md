@@ -19,3 +19,17 @@ For scaling and positioning you can use
 self.image.transform.position = Vector3(0, 0, 0)
 self.image.transform.localScale = Vector3(3, 3, 1)
 ```
+
+**One important Note though:** Using ``HBU.Instantiate`` you can not access _all_ Unity UI Elements, the available stuff is:
+* Button
+* FloatInput
+* Image
+* ImageButton
+* IntInput
+* ObjectInput (Someone please test this some more 😢)
+* PasswordInput
+* RawImage
+* Scroll
+* Text
+* TextInput
+* Toggle (Doesn't show up?)
